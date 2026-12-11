@@ -98,6 +98,32 @@ if [ ! -f "$BASE/refresh_pool.py" ]; then
 else
   log "refresh_pool.py exists, keep (delete to refetch)"
 fi
+# upstream template maps only JP/KR/US/UK/HK; without RU/TH entries their
+# candidates are dropped at fetch (measured 2026-12-12). Patch idempotently.
+$SUDO python3 - "$BASE/refresh_pool.py" <<'PY'
+import sys
+path = sys.argv[1]
+src = open(path, encoding="utf-8").read()
+if '"Russian Federation": "RU"' in src:
+    print("[phase1] refresh_pool.py RU/TH mapping already present, skip")
+else:
+    src = src.replace(
+        '    "Hong Kong": "HK", "HK": "HK",\n}',
+        '    "Hong Kong": "HK", "HK": "HK",\n'
+        '    "Russian Federation": "RU", "Russia": "RU", "RU": "RU",\n'
+        '    "Thailand": "TH", "TH": "TH",\n}',
+        1,
+    )
+    src = src.replace(
+        '"HK": {"HK"}}',
+        '"HK": {"HK"}, "RU": {"RU"}, "TH": {"TH"}}',
+        1,
+    )
+    assert '"Russian Federation": "RU"' in src and '"TH": {"TH"}' in src, \
+        "RU/TH patch anchor not found in refresh_pool.py"
+    open(path, "w", encoding="utf-8").write(src)
+    print("[phase1] refresh_pool.py patched: COUNTRY_MAP + EXPECT_CC RU/TH")
+PY
 python3 -m py_compile "$BASE/refresh_pool.py" && log "refresh_pool.py syntax OK"
 
 if [ ! -f "$BASE/homeline.env" ]; then
