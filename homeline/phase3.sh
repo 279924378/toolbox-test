@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# homeline phase3 — Docker sticky gateways (JP/KR/US + UK/HK if candidates exist)
+# homeline phase3 — Docker sticky gateways (JP/KR/US/RU/TH + UK/HK if candidates exist)
 # Runs ON the Sydney VPS after phase1/phase2. Idempotent, does NOT touch x-ui.
 #   1. fetch gateway-v2 Dockerfile/entrypoint/scan.sh templates into gateways/
 #      (compose uses `build: .`, Dockerfile COPYs entrypoint.sh + scan.sh)
@@ -63,7 +63,7 @@ for m in re.finditer(r"^  ([\w-]+):\n((?:    .*\n?)+)", compose, re.M):
     if vol and port:
         services[vol.group(1).upper()] = (name, int(port.group(1)))
 
-COUNTRIES = ["JP", "KR", "US", "UK", "HK"]  # UK/HK often have no candidate
+COUNTRIES = ["JP", "KR", "US", "UK", "HK", "RU", "TH"]  # UK/HK often have no candidate
 need = []
 for cc in COUNTRIES:
     cdir = os.path.join(gw, cc.lower())
@@ -255,10 +255,10 @@ else
 fi
 sleep 20
 
-# five-country Mihomo local SOCKS ports from homeline.env (fallback defaults)
-read -r P_JP P_KR P_US P_UK P_HK <<< "$($SUDO python3 - "$BASE" <<'PY'
+# seven-country Mihomo local SOCKS ports from homeline.env (fallback defaults)
+read -r P_JP P_KR P_US P_UK P_HK P_RU P_TH <<< "$($SUDO python3 - "$BASE" <<'PY'
 import json, os, sys
-ports = {"JP": 21080, "KR": 28084, "US": 28085, "UK": 28086, "HK": 28087}
+ports = {"JP": 21080, "KR": 28084, "US": 28085, "UK": 28086, "HK": 28087, "RU": 28088, "TH": 28089}
 env = os.path.join(sys.argv[1], "homeline.env")
 if os.path.exists(env):
     for line in open(env, encoding="utf-8"):
@@ -267,11 +267,11 @@ if os.path.exists(env):
                 ports.update(json.loads(line.split("=", 1)[1].strip()))
             except Exception:
                 pass
-print(" ".join(str(ports[c]) for c in ["JP", "KR", "US", "UK", "HK"]))
+print(" ".join(str(ports[c]) for c in ["JP", "KR", "US", "UK", "HK", "RU", "TH"]))
 PY
 )"
-log "recheck five-country local SOCKS exits $(date -Is)"
-for pair in "JP:$P_JP" "KR:$P_KR" "US:$P_US" "UK:$P_UK" "HK:$P_HK"; do
+log "recheck seven-country local SOCKS exits $(date -Is)"
+for pair in "JP:$P_JP" "KR:$P_KR" "US:$P_US" "UK:$P_UK" "HK:$P_HK" "RU:$P_RU" "TH:$P_TH"; do
   cc="${pair%%:*}"; port="${pair##*:}"
   out="$(socks_ipapi "$port" "" "" | fmt_ipapi)"
   if [ -n "$out" ]; then log "local ${cc} (127.0.0.1:${port}) exit: ${out}"

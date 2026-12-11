@@ -41,6 +41,8 @@ COUNTRIES = [  # code, mihomo SOCKS port, docker gateway host port, display name
     ("US", 28085, 11083, "🇺🇸 美国家宽"),
     ("UK", 28086, 11084, "🇬🇧 英国家宽"),
     ("HK", 28087, 11085, "🇭🇰 香港家宽"),
+    ("RU", 28088, 11086, "🇷🇺 俄罗斯家宽"),
+    ("TH", 28089, 11087, "🇹🇭 泰国家宽"),
 ]
 
 
@@ -237,7 +239,7 @@ def main():
     print(fill_env_gate_creds(state))
     print(f"wrote {cfg_path}")
     print(f"wrote {PRIV}/subscription.txt + subscription.base64 ({n} links, mode 600)")
-    print(f"wrote {gw_dir}/docker-compose.yml (5 gateways, loopback SOCKS 11081-11085)")
+    print(f"wrote {gw_dir}/docker-compose.yml ({len(COUNTRIES)} gateways, loopback SOCKS 11081-11087)")
     print("secrets stay in private/state.json (600); not printed here")
 
 
