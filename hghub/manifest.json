@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "name": "HGhub 影视源合集",
+  "plugins": [
+    {
+      "id": "zhuiying",
+      "file": "zhuiying.js",
+      "version": "1.0.0",
+      "sha256": "92d6da15a4b70b6a60c613f05e21aa0f7e86d8e3a8df1b404bfc6b9172a82778"
+    },
+    {
+      "id": "4kav",
+      "file": "4kav.js",
+      "version": "1.0.1",
+      "sha256": "a54495d44d915209231baade49bcc1b274e8284f484ffa66c4ce6fbd49499268"
+    },
+    {
+      "id": "anfuns",
+      "file": "anfuns.js",
+      "version": "1.0.1",
+      "sha256": "3c2cb5e67a41402a1b5cbd34da1e218581a4e78058e0f6ae049a824d17cdefdf"
+    },
+    {
+      "id": "aowu",
+      "file": "aowu.js",
+      "version": "1.0.1",
+      "sha256": "6a994e206fce09c5f5bf093f98f54f999c66ed294db048503f9a4f7bc114dc86"
+    },
+    {
+      "id": "apple",
+      "file": "apple.js",
+      "version": "1.0.1",
+      "sha256": "452efd9af4c0691221eaee69b42f3d83caae0f1773acae8f0ea97754de88c763"
+    },
+    {
+      "id": "duanjutt",
+      "file": "duanjutt.js",
+      "version": "1.0.1",
+      "sha256": "6a80032124b844c3d5e9ae4082c0822107f6c2756e8f55afd5a1b3df86bad584"
+    },
+    {
+      "id": "hdmoli",
+      "file": "hdmoli.js",
+      "version": "1.0.1",
+      "sha256": "f104fc3793cab61b41be9e9739039ef0267486d8fdc7fdecffc5ee6d0b12e6d3"
+    },
+    {
+      "id": "hjkk",
+      "file": "hjkk.js",
+      "version": "1.0.1",
+      "sha256": "aad4684da771d0fad24153a0e229f14a1b3ac9aad700377d17e987f9fc339481"
+    },
+    {
+      "id": "jdys",
+      "file": "jdys.js",
+      "version": "1.0.1",
+      "sha256": "d6597474f78393f222470210348be7d4c3c91f02f41f6d17b608138d5fae562c"
+    },
+    {
+      "id": "jpyy",
+      "file": "jpyy.js",
+      "version": "1.0.1",
+      "sha256": "e313f401235fc657b01867375ead721b5536b74074efacfab2e8ebbca2b1adc1"
+    },
+    {
+      "id": "saohuo",
+      "file": "saohuo.js",
+      "version": "1.0.1",
+      "sha256": "ab8dfdbe59e0bde0ccf96627b0c597a6499fcc5b7c49ff5cff512d3b84148d3f"
+    },
+    {
+      "id": "tiantian",
+      "file": "tiantian.js",
+      "version": "1.0.1",
+      "sha256": "443c16c7139d9abb0c97648736c760be699935ef56ed28a5a6d3558bf8589fc8"
+    },
+    {
+      "id": "wwgz",
+      "file": "wwgz.js",
+      "version": "1.0.1",
+      "sha256": "7c7873bf3e5c85b68422b2f44487025289b95a9c82ce41cce2dfba5bb5454598"
+    },
+    {
+      "id": "xiaohys",
+      "file": "xiaohys.js",
+      "version": "1.0.1",
+      "sha256": "31960f62e40330544de66f526a5526495aee2da35e2ad05a3b2a4697b276dfa9"
+    },
+    {
+      "id": "xingya",
+      "file": "xingya.js",
+      "version": "1.0.1",
+      "sha256": "2595c829b4b953bb70f58639c236ecb3c6d90e87fe7ed63da7af4e300ac4ddcb"
+    }
+  ]
+}
